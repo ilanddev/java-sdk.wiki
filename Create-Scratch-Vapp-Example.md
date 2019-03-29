@@ -1,7 +1,8 @@
 # Introduction
 This is a guide to take you through building your own project from scratch, building a from scratch vApp through iland's Java SDK, doing power operations on it's VM and then deleting it.
 
-Understanding the basics of Java is not a required skill but preferable. If you might need a refresher on the language, check out this [link](https://learnxinyminutes.com/docs/java/)
+Understanding the basics of Java is not a required skill but preferable. If you need a refresher on the language, check out this [link](https://learnxinyminutes.com/docs/java/)
+
 If you don't want to build everything from scratch you can just git clone the project and follow along with the tutorial without having to write everything yourself.
 
 To get this example app use this code:
@@ -47,6 +48,7 @@ If everything is working you should see `Hello World!` in your terminal.
 
 # Editing the pom.xml
 To be able to use the iland Java SDK we will have to edit the `pom.xml`.
+
 So open up `pom.xml` file with a text editor and find the `<dependencies>` tag and add the following under the existing `</dependency>` tag.
 ```
 <dependency>
@@ -56,6 +58,7 @@ So open up `pom.xml` file with a text editor and find the `<dependencies>` tag a
 </dependency>
 ```
 Once you have done that we need to add the repository that the SDK is located at.
+
 So after the `</dependencies>` tag add the following code. 
 ```
 <repositories>
@@ -70,7 +73,9 @@ So after the `</dependencies>` tag add the following code.
   </repositories>
 ```
 This will tell Maven where to pull iland's Java SDK from. 
+
 Lastly we need to tell Maven where to execute the Main class. In the plugin section first remove the tags that contain `<pluginManagement>` and `</pluginManagement>`.
+
 Then add the following code to after the last `</plugin>` tag or just replace all the plugin section:
 ```
 <plugin>
@@ -99,7 +104,9 @@ Now run `mvn clean install` again and confirm you can still build successfully.
 # Authentication
 Now that we have the project and the pom.xml correctly configured we can start playing around with the SDK.
 First open the `App.java` file which will be found in the lowest directory. 
+
 Mine is located at `/create-scratch-vapp/src/main/java/com/iland/app`. If you have used the same `groudId` and `artifactId` as me then it will be in the same location.
+
 Before we can start making calls to iland's API with the SDK we must first authenticate our user. 
 To do so we must have four following variables:
 - username
@@ -108,6 +115,7 @@ To do so we must have four following variables:
 - client secret
 
 You should have a username and password already if you have an account with iland. To get the client secret and client name you must email `support@iland.com` for these credentials. 
+
 So in the `App.java` before the `public static void main(String[] args)` function add the following code:
 ```
 final static String USERNAME = "";
@@ -116,13 +124,17 @@ final static String CLIENT_NAME ="";
 final static String CLIENT_SECRET = "";
 ```
 Fill in these variables with your own credentials. 
+
 Now we will sign in so we can use the API. 
+
 The first thing we need to is create a `Client` from our SDK. Below the variables you just created add the following code:
 ```
 static Client apiClient = new Client(CLIENT_NAME, CLIENT_SECRET);  
 ```
 This will create a client with which we can login into the API and call the resources we need.
+
 **Note**: I am using an IDE which automatically adds the needed imports to my code. If you are just using a basic text editor you will have to import everything yourself. For example the Client object I just added needs the following line of code `import com.iland.core.web.sdk.Client;` at the beginning of the `App.java` file. You will not be able to compile the project without the proper imports. Go to the `Common Problems` to see how to fix import issues. 
+
 Now we need to login. The following code is how you login. Add this into the `main` function or your own function.
 ```
 try {
@@ -132,12 +144,16 @@ try {
 }
 ```
 The `login()` function can throw a `OAuthException` thus the need to wrap it in a `try/catch` block. 
-At the end of your code be sure to `apiClient.logout()` 
+
 # Creating vApps and VMs
 So now that we have successfully logged into the API we can start using the SDK.
+
 iland's API is divided into various resources that we can call to do various tasks. 
+
 In this example we are trying to create a virtual machine so we will need to use the resources that allow us to do that. 
-[Here](https://api.ilandcloud.com/java/apidocs/1.0.1/com/iland/core/web/rest/api/package-summary.html) is the link to our documentation that shows all the resources we can use with the SDK. 
+
+[Here](https://api.ilandcloud.com/java/apidocs/1.0.2/com/iland/core/web/rest/api/package-summary.html) is the link to our documentation that shows all the resources we can use with the SDK. 
+
 For this example we will need these resources:
 * UserResource
 * VdcResource
@@ -150,18 +166,27 @@ VdcResource vappResource = apiClient.getVdcResource();
 TaskResource taskResouce = apiClient.getTaskResource();
 ```
 Now we can use the functions in these resource objects to create a vApp.
+
 To create a vApp either from scratch of from an existing vapp template we must use the `VdcResource`.
-Within the `VdcResource` we have either the option of using the functions `addVappFromTemplate` or `buildVapp`. To find what functions VdcResource has look in the documentation [here](https://api.ilandcloud.com/java/apidocs/1.0.1/com/iland/core/web/rest/api/VdcResource.html).
+
+Within the `VdcResource` we have either the option of using the functions `addVappFromTemplate` or `buildVapp`. To find what functions VdcResource has look in the documentation [here](https://api.ilandcloud.com/java/apidocs/1.0.2/com/iland/core/web/rest/api/VdcResource.html).
+
 Let's use `buildVapp` to build a vApp from scratch.
+
 Looking at `buildVapp` parameters we see that it takes a String called `vdcUuid` and a BuildVappRequest object called `spec`.
+
 Now how do you know what the `vdcUuid` is? Or better question which ones you have permissions to use?
+
 Well in UserResource we have a function called `getInventory()`. It takes two parameters, the `username` and the `companyId`. If you don't specify the `companydId` then it will get all the inventory the user has permission for every company that user belongs to. 
+
 So let's the get the user's inventory with the following code:
 ```
 UserInventoryResponse userInventory = userResource.getInventory(USERNAME, null);
 ```
-This returns an object called `UserInventoryResponse`, if we look at the documentation for this object [here](https://api.ilandcloud.com/java/apidocs/1.0.1/com/iland/core/web/rest/response/user/UserInventoryResponse.html) we can see that the response object has a list of objects called `UserCompanyInventoryResponse`. These objects represent each company the user has permissions to and within them is a Map of `IamEntityType` to a list of `UserInventoryEntityResponse`. 
+This returns an object called `UserInventoryResponse`, if we look at the documentation for this object [here](https://api.ilandcloud.com/java/apidocs/1.0.2/com/iland/core/web/rest/response/user/UserInventoryResponse.html) we can see that the response object has a list of objects called `UserCompanyInventoryResponse`. These objects represent each company the user has permissions to and within them is a Map of `IamEntityType` to a list of `UserInventoryEntityResponse`.
+
 So by iterating through the `UserCompanyInventoryResponse` objects we can find the vDCs the user has permission to and print out their UUIDs and names.
+
 Here's how to do that:
 ```
 for (UserCompanyInventoryResponse companyInventory : userInventory.getInventory()) {
