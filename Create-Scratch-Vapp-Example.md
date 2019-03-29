@@ -1,5 +1,5 @@
 # Introduction
-This is a guide to take you through building your own project from scratch, building a from scratch vApp through iland's Java SDK, doing power operations on it's VM and then deleting it.
+This is a guide to take you through building your own project from scratch, building a scratch vApp through iland's Java SDK, doing power operations on it's VM and then deleting it.
 
 Understanding the basics of Java is not a required skill but preferable. If you need a refresher on the language, check out this [link](https://learnxinyminutes.com/docs/java/)
 
@@ -199,27 +199,33 @@ for (UserCompanyInventoryResponse companyInventory : userInventory.getInventory(
 }
 ```
 If you build the project and run the `java -jar` command from earlier, you will print out all the vDC names and uuids your user has permission for.
+
 Instead of printing all of them out, let's just grab one so we can use it to create a vApp.
+
 Declare a `String vdcUuid = "";` outside of the for loops and replace the `System.out.println()` with the following code:
 ```
 vdcUuid = vDC.getUuid();
 break;
 ```
 Now we have a vDC uuid, let's look at the `BuildVappRequest` spec parameter.
-Looking at the documentation [here](https://api.ilandcloud.com/java/apidocs/1.0.1/com/iland/core/web/rest/request/vapp/BuildVappRequest.html), we see that the `BuildVappRequest` object takes a String `name`, a String `description` and a List of `BuildVmRequest` called `vms`.
+
+Looking at the documentation [here](https://api.ilandcloud.com/java/apidocs/1.0.2/com/iland/core/web/rest/request/vapp/BuildVappRequest.html), we see that the `BuildVappRequest` object takes a String `name`, a String `description` and a List of `BuildVmRequest` called `vms`.
 We can build a very basic vAppp with no VMs with the following code.
 ```
 BuildVappRequest vappRequest = new BuildVappRequest("vapp_name", "vapp_description", Collections.emptyList());
 TaskResponse taskResponse = vdcResource.buildVapp(TestVDCs.PAYG, vappRequest);
 ```
 This code creates a bare bones vApp in the vDC with no VMs. It just has the name and description you provide. The function `buildVapp` returns a `TaskResponse` that I will address later. 
+
 **Note**: vApp names must be unique. You will get an error if you try making a vApp with the same name as an existing vApp. 
+
 To build a vApp that has VMs we must the `BuildVmRequest` object. 
 From the documentation of `BuildVmRequest` [here](https://api.ilandcloud.com/java/apidocs/1.0.1/com/iland/core/web/rest/request/vm/BuildVmRequest.html) we can see the constructor of `BuildVmRequest` is the following:
 ```
 BuildVmRequest(String name, String description, String vmTemplateUuid, String vappTemplateUuid, List<VmDiskRequest> disks, Integer ram, Integer numberOfCpus, Integer cpuCoresPerSocket, Integer hardwareVersion, String operatingSystemVersion, Integer bootDelay, Boolean exposeCpuVirtualization, String mediaUuid, String computerName, String storageProfileUuid, List<VmVnicRequest> vnics) 
 ```
 So in our code when we want to build a VM from scratch we must fill in the parameters we need for `BuildVmRequest`, put it into an ArrayList and pass it in `buildVapp()`.
+
 With the `BuildVmRequest` there are countless ways to customize the VMs you want to create. Here's an example of a basic VM you can create:
 ```
 String vmName = "Example Scratch Vapp";
@@ -237,13 +243,18 @@ final BuildVmRequest scratchVm =
             exposeCpuVirtualization, null, "testComName", null, Collections.emptyList());
 ```
 This creates a basic Ubuntu VM with the specific details that I specified in the spec. 
+
 **Note**: All of the fields I included for the scratch VM are required. If you don't provide any of these you will get an error back from our API that they are required. 
+
 If you want to figure out which operating systems and what to pass for them look at `ConstantsResource` function `getOperatingSystems`. 
 
 # Handling tasks
 As you can tell from the code, the `buildVapp` endpoint returns something called a `TaskResponse`.
+
 A `TaskResponse` represents the task that tracks the progress of whatever you called from the API, in this case it tracks the creation of the vApp.
+
 The `TaskResponse` is very useful because it contains information like the progress of the task, whether the task succeeded and messages of errors that might have occurred.
+
 We will write a function that helps just check whether or not the task has been synced by querying the `TaskResource` for a given interval. 
 ```
 private static void waitForSyncedTask(final String taskUuid) {
@@ -271,8 +282,11 @@ TaskResponse syncedBuildVappTask = taskResource.getTask(buildVappTask.getUuid())
 If nothing is printed we know that the vApp and VM have been created successfully.
 # VM power operations
 Powering on and off a VM is as easy as a few lines of code. 
+
 To do this we need the VM uuid of the VM we want to power on/off. 
+
 Since we have the name of the vApp we just created we can find the uuid of the vApp by getting all the vApps from the vDC, checking the names, and getting the uuid for our newly created vApp.
+
 This method of finding what a vApp's uuid is based on it's name works because vApp's name are unique. You will find this out yourself if you  try to create a vApp with the same exact name as an existing one as iland's API will not allow you to. 
 ```
 VappListResponse vapps = vdcResource.getVapps(vdcUuid);
@@ -285,6 +299,7 @@ for (VappResponse vapp : vapps) {
 }
 ```
 So now that we have the vApp we created we can find the uuid of it's VM.
+
 We can do that we the following code:
 ```
 VappResource vappResource = apiClient.getVappResource();
@@ -292,6 +307,7 @@ VmListResponse vms = vappResource.getVms(vappUuid);
 VmResponse vm = vms.getData().get(0);
 ```
 Now that we have the `VmResponse` object of the scratch VM we just made we can now do power operations on it. 
+
 Power operations with iland's Java SDK are as easy as this:
 ```
 TaskResponse startVm = vmResource.powerOnVm(vm.getUuid(), false);
@@ -300,6 +316,7 @@ TaskResponse stopVm = vmResource.powerOffVm(vm.getUuid());
 Remember to declare a `TaskResponse` when calling `powerOn` and `powerOff` so you can track when the task is synced and thus the power state of your VM. 
 # Deleting vApps
 Deleting vApps much easier than creating them. All you need is the UUID of what you want to delete and the permissions to delete them.
+
 Here is an example of how to delete a vApp.
 ```
 vappResource.deleteVapp(vappUuid)
@@ -311,7 +328,9 @@ apiClient.logout()
 ```
 # Tips
 Declaring resources every time you need to use them is tedious and repetitive.
-If you know which resources you want to use, you should declare them globally and then instatiate them once so you can re-use them in whatever functions you may creating. 
+
+If you know which resources you want to use, you should declare them globally and then instantiate them once so you can re-use them in whatever functions you may creating. 
+
 Remember to track whatever you do with `TaskResponse` and make sure the tasks are synced before preforming multiple operations on any resource. 
 # Important Links
 [iland's API Swagger docs](https://us-east-1.api.ilandcloud.com/doc/current/)
@@ -328,5 +347,9 @@ If you don't have all the nescessary imports you might see an error like this
 [ERROR]   location: class com.mycompany.app.App
 ```
 As you can see Maven cannot find the class Client because we have not included the correct imports.
+
 To find the correct package to use in your import you can use this custom Google search engine [here](https://cse.google.com/cse?cx=016466637077182603109:egw3hr18wi0) to search the Java SDK docs. 
-After finding the resource or object you need to import look near the top of the page on the left hand side and you should see something like `com.iland.core.web.sdk.Client`. Add that to the top of your Java file and re-compile the code to see if that fixes your import error. 
+
+After finding the resource or object you need to import look near the top of the page on the left hand side and you should see something like `com.iland.core.web.sdk.Client`.
+
+Add that to the top of your Java file and re-compile the code to see if that fixes your import error. 
