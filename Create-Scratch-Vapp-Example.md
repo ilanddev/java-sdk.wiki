@@ -336,7 +336,10 @@ If you know which resources you want to use, you should declare them globally an
 Remember to track whatever you do with `TaskResponse` and make sure the tasks are synced before preforming multiple operations on any resource. 
 # Important Links
 [iland's API Swagger docs](https://us-east-1.api.ilandcloud.com/doc/current/)
+
 [iland's Java SDK docs](https://api.ilandcloud.com/java/apidocs/1.0.2/overview-summary.html)
+
+[Search iland's Java SDK docs](https://cse.google.com/cse?cx=016466637077182603109:egw3hr18wi0)
 
 # Common Problems
 Here I will address common problems that you might face when trying to use iland's Java SDK.
