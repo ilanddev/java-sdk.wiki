@@ -36,7 +36,7 @@ We now have a basic Java project with a `pom.xml` file and a `App.java` file.
 
 To confirm you have everything working run these commands.
 ```
-$ cd create-vapp
+$ cd create-scratch-vapp
 $ mvn clean install
 $ java -jar target/create-scratch-vapp-1.0-SNAPSHOT.jar
 ```
@@ -317,7 +317,7 @@ TaskResponse stopVm = vmResource.powerOffVm(vm.getUuid());
 ```
 Remember to declare a `TaskResponse` when calling `powerOn` and `powerOff` so you can track when the task is synced and thus the power state of your VM. 
 # Deleting vApps
-Deleting vApps much easier than creating them. All you need is the UUID of what you want to delete and the permissions to delete them.
+Deleting a vApp is easy. All you need is the UUID of the vApp you want to delete and the permissions to delete it.
 
 Here is an example of how to delete a vApp.
 ```
