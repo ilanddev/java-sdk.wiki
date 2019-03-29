@@ -1,20 +1,24 @@
 # Introduction
 This is a guide to take you through building your own project from scratch, building a from scratch vApp through iland's Java SDK, doing power operations on it's VM and then deleting it.
+
 Understanding the basics of Java is not a required skill but preferable. If you might need a refresher on the language, check out this [link](https://learnxinyminutes.com/docs/java/)
 If you don't want to build everything from scratch you can just git clone the project and follow along with the tutorial without having to write everything yourself.
+
 To get this example app use this code:
 ```
 git clone https://github.com/ilanddev/java-sdk.git
 ```
 And then `cd` into the `create-scratch-vapp` example.
 # Required software
-The first step in order to setup the project is making sure Java and Maven are installed. 
+The first step in order to setup the project is making sure Java and Maven are installed.
+
 To check if you have Java installed, run this command in the terminal:
 ```
 $ java -version
 ```
 If you need to install Java follow this [guide](https://www.java.com/en/download/help/download_options.xml).
-Follow this [guide]("https://maven.apache.org/install.html") for installing Maven. 
+Follow this [guide](https://maven.apache.org/install.html) for installing Maven.
+
 Verify that you have installed Maven with this command:
 ```
 $ mvn -v
@@ -26,7 +30,9 @@ To build a basic Java project with maven you run this command:
 $ mvn archetype:generate -DgroupId=com.iland.app -DartifactId=create-scratch-vapp -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
 ```
 The `groupId` and `artifactId` can be whatever you specify. I chose `com.iland.app` and `create-vapp`.
+
 We now have a basic Java project with a `pom.xml` file and a `App.java` file. 
+
 To confirm you have everything working run these commands.
 ```
 $ cd create-vapp
@@ -34,8 +40,11 @@ $ mvn clean install
 $ java -jar target/create-scratch-vapp-1.0-SNAPSHOT.jar
 ```
 This will move you into the project's directory, build the project and then run it.
+
 If everything is working you should see `Hello World!` in your terminal.
+
 **Note**: If you used different `groupId` and `artifactId` then you will have to change the last command to reflect whatever you values you used. 
+
 # Editing the pom.xml
 To be able to use the iland Java SDK we will have to edit the `pom.xml`.
 So open up `pom.xml` file with a text editor and find the `<dependencies>` tag and add the following under the existing `</dependency>` tag.
