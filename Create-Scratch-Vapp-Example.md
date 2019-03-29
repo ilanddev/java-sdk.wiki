@@ -183,7 +183,9 @@ So let's the get the user's inventory with the following code:
 ```
 UserInventoryResponse userInventory = userResource.getInventory(USERNAME, null);
 ```
-This returns an object called `UserInventoryResponse`, if we look at the documentation for this object [here](https://api.ilandcloud.com/java/apidocs/1.0.2/com/iland/core/web/rest/response/user/UserInventoryResponse.html) we can see that the response object has a list of objects called `UserCompanyInventoryResponse`. These objects represent each company the user has permissions to and within them is a Map of `IamEntityType` to a list of `UserInventoryEntityResponse`.
+This returns an object called `UserInventoryResponse`, if we look at the documentation for this object [here](https://api.ilandcloud.com/java/apidocs/1.0.2/com/iland/core/web/rest/response/user/UserInventoryResponse.html) we can see that the response object has a list of objects called `UserCompanyInventoryResponse`.
+
+ These objects represent each company the user has permissions to and within them is a Map of `IamEntityType` to a list of `UserInventoryEntityResponse`.
 
 So by iterating through the `UserCompanyInventoryResponse` objects we can find the vDCs the user has permission to and print out their UUIDs and names.
 
