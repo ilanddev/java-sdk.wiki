@@ -1,1 +1,0 @@
-[Guide to creating a scratch vApp with iland's Java SDK](https://github.com/ilanddev/java-sdk/wiki/Create-Scratch-Vapp-Example)
