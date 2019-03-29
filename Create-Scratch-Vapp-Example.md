@@ -333,7 +333,7 @@ Declaring resources every time you need to use them is tedious and repetitive.
 
 If you know which resources you want to use, you should declare them globally and then instantiate them once so you can re-use them in whatever functions you may creating. 
 
-Remember to track whatever you do with `TaskResponse` and make sure the tasks are synced before preforming multiple operations on any resource. 
+Remember to track whatever you do with `TaskResponse` and make sure the tasks are synced before performing multiple operations on any resource. 
 # Important Links
 [iland's API Swagger docs](https://us-east-1.api.ilandcloud.com/doc/current/)
 
