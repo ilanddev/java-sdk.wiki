@@ -220,7 +220,7 @@ This code creates a bare bones vApp in the vDC with no VMs. It just has the name
 **Note**: vApp names must be unique. You will get an error if you try making a vApp with the same name as an existing vApp. 
 
 To build a vApp that has VMs we must the `BuildVmRequest` object. 
-From the documentation of `BuildVmRequest` [here](https://api.ilandcloud.com/java/apidocs/1.0.1/com/iland/core/web/rest/request/vm/BuildVmRequest.html) we can see the constructor of `BuildVmRequest` is the following:
+From the documentation of `BuildVmRequest` [here](https://api.ilandcloud.com/java/apidocs/1.0.2/com/iland/core/web/rest/request/vm/BuildVmRequest.html) we can see the constructor of `BuildVmRequest` is the following:
 ```
 BuildVmRequest(String name, String description, String vmTemplateUuid, String vappTemplateUuid, List<VmDiskRequest> disks, Integer ram, Integer numberOfCpus, Integer cpuCoresPerSocket, Integer hardwareVersion, String operatingSystemVersion, Integer bootDelay, Boolean exposeCpuVirtualization, String mediaUuid, String computerName, String storageProfileUuid, List<VmVnicRequest> vnics) 
 ```
@@ -238,9 +238,9 @@ String operatingSystem = "ubuntu64Guest";
 Integer bootDelay = 0;
 boolean exposeCpuVirtualization = true;
 final BuildVmRequest scratchVm =
-        new BuildVmRequest(vmName, vmDescription, null, null, Collections.emptyList(), ram,
+        new BuildVmRequest(vmName, vmDescription, null, null, null, ram,
             numOfCpus, cpuCoresPerSocket, hardwareVersion, operatingSystem, bootDelay,
-            exposeCpuVirtualization, null, "testComName", null, Collections.emptyList());
+            exposeCpuVirtualization, null, "testComName", null, null);
 ```
 This creates a basic Ubuntu VM with the specific details that I specified in the spec. 
 
