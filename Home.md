@@ -43,7 +43,7 @@ To build a basic Java project with maven you run this command:
 ```
 $ mvn archetype:generate -DgroupId=com.iland.app -DartifactId=create-scratch-vapp -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
 ```
-The `groupId` and `artifactId` can be whatever you specify. I chose `com.iland.app` and `create-vapp`.
+The `groupId` and `artifactId` can be whatever you specify. I chose `com.iland.app` and `create-scratch-vapp`.
 
 We now have a basic Java project with a `pom.xml` file and a `App.java` file. 
 
