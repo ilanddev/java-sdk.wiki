@@ -4,6 +4,8 @@ We have many examples of things you are able to do with the Java SDK such as:
 
 [Create Scratch vApp](https://github.com/ilanddev/java-sdk/wiki/Create-Scratch-Vapp-Example)
 
+[Powering on/off and deleting a VM](https://github.com/ilanddev/java-sdk/wiki/VM-Power-Operations-and-Deletion.)
+
 
 Here are some of the basics of starting a Java project with iland's Java SDK. 
 
