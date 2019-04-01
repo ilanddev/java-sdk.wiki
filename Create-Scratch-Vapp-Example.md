@@ -54,7 +54,7 @@ So open up `pom.xml` file with a text editor and find the `<dependencies>` tag a
 <dependency>
       <groupId>com.iland.core</groupId>
       <artifactId>iland-sdk</artifactId>
-      <version>1.0.0-b1</version>
+      <version>1.0.2</version>
 </dependency>
 ```
 Once you have done that we need to add the repository that the SDK is located at.
@@ -291,7 +291,7 @@ Since we have the name of the vApp we just created we can find the uuid of the v
 
 This method of finding what a vApp's uuid is based on it's name works because vApp's name are unique. You will find this out yourself if you  try to create a vApp with the same exact name as an existing one as iland's API will not allow you to. 
 ```
-VappListResponse vapps = vdcResource.getVapps(vdcUuid);
+VappListResponse vapps = vdcResource.getVappsForVdc(vdcUuid);
 String vappUuid = "";
 for (VappResponse vapp : vapps) {
     if(vapp.getName().equals(vappName)) {
@@ -305,7 +305,7 @@ So now that we have the vApp we created we can find the uuid of it's VM.
 We can do that we the following code:
 ```
 VappResource vappResource = apiClient.getVappResource();
-VmListResponse vms = vappResource.getVms(vappUuid);
+VmListResponse vms = vappResource.getVmsForVapp(vappUuid);
 VmResponse vm = vms.getData().get(0);
 ```
 Now that we have the `VmResponse` object of the scratch VM we just made we can now do power operations on it. 
