@@ -9,20 +9,41 @@ Powering on and off a VM is as easy as a few lines of code.
 
 To do this we need the VM uuid of the VM we want to power on/off. 
 
-Since we have the name of the vApp we just created we can find the uuid of the vApp by getting all the vApps from the vDC, checking the names, and getting the uuid for our newly created vApp.
-
-This method of finding what a vApp's uuid is based on it's name works because vApp's name are unique. You will find this out yourself if you  try to create a vApp with the same exact name as an existing one as iland's API will not allow you to. 
-```
-VappListResponse vapps = vdcResource.getVappsForVdc(vdcUuid);
-String vappUuid = "";
-for (VappResponse vapp : vapps) {
-    if(vapp.getName().equals(vappName)) {
-        vappUuid = vapp.getUuid();
-        break;
-    }
-}
-```
 So now that we have the vApp we created we can find the uuid of it's VM.
+
+How do you find the uuid of a VM? Well if you know the uuid of the vApp that it's in then it is fairly simple. You can just use the `VappResource` endpoint `getVmsForVapp` and look through the list of VMs you get back until you find the one you need. 
+
+This brings up another question though, how do you find the vApp uuid of the vApp that has your VM inside it?
+
+Let's say you have the name of the vApp. Since vApp names are unique we can look through all the vApps and get the uuid of the one we want by checking its name. 
+
+Here's how to do that:
+
+```
+    String vappName = "Name of vApp to get";
+    String vappUuid = "";
+    UserInventoryResponse userInventory =
+            userResource.getInventory(USERNAME, null);
+    for (UserCompanyInventoryResponse companyInventory : userInventory
+            .getInventory()) {
+      if (companyInventory.getEntities() != null
+              && !companyInventory.getEntities().isEmpty()) {
+        List<UserInventoryEntityResponse> vApps =
+                companyInventory.getEntities().get(IamEntityType.IAAS_VAPP);
+        for (UserInventoryEntityResponse vApp : vApps) {
+          if (vApp.getName().equals(vappName)) {
+            vappUuid = vApp.getUuid();
+          }
+          System.out.println(String.format("vApp name: %s, UUID: %s",
+                  vApp.getName(), vApp.getUuid()));
+        }
+      }
+    }
+```
+
+What is exactly happening in the above code? Well we are getting the user's inventory and then searching through all the vApps and finding the uuid of the one whose name we put in the `vappName` variable. 
+
+After finding the uuid of the vApp we want then we can use that to get the uuid of the VM we need by using the function `getVmsForVapp`.
 
 We can do that we the following code:
 ```
