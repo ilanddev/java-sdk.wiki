@@ -4,9 +4,6 @@ This is a guide to take you through building your own project from scratch, buil
 If you have git cloned the Java SDK project then you can just `cd` into the `create-scratch-vapp` directory and follow along. 
 
 # Creating vApps and VMs
-So now that we have successfully logged into the API we can start using the SDK.
-
-iland's API is divided into various resources that we can call to do various tasks. 
 
 In this example we are trying to create a virtual machine so we will need to use the resources that allow us to do that. 
 
