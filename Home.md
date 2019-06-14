@@ -9,11 +9,6 @@ We have many examples of things you are able to do with the Java SDK such as:
 [Get and process events](https://github.com/ilanddev/java-sdk/wiki/Get-and-Process-Events)
 
 
-Here are some of the basics of starting a Java project with iland's Java SDK. 
-
-For this example of setting up a project I will be using `create-scratch-vapp` for the name of the project. You can use whatever you want just note that you will have to change `create-scratch-vapp` to whatever you use. 
-
-
 # Introduction
 This is a guide to take you through building your own project from scratch and authenticating iland's API so you can start using the Java SDK.
 
