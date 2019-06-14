@@ -54,6 +54,6 @@ final EventFilter orgEventFilter =
 
 # Conclusion
 
-One last thing to note is that in the example code at the end there is a `Thread.sleep()` which keeps the process alive for 5 minutes so it can consume events. If you want to consume events longer just change the amount of time the Thread sleeps. 
+One last thing to note is that in the example code at the end there is a while loop that runs forever. This is to keep the process alive and allow the Websocket to consume and process events.
 
 Also an important thing to understand is that you can stop consuming events or tasks by `unSubscribing` the `SocketSubscription` that is returned when you use the SDK. 
