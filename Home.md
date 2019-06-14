@@ -8,6 +8,8 @@ We have many examples of things you are able to do with the Java SDK such as:
 
 [Get and process events](https://github.com/ilanddev/java-sdk/wiki/Get-and-Process-Events)
 
+[Websocket event processing](https://github.com/ilanddev/java-sdk/wiki/Websocket-Event-processing)
+
 
 # Introduction
 This is a guide to take you through building your own project from scratch and authenticating iland's API so you can start using the Java SDK.
