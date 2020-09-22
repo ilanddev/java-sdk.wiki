@@ -10,6 +10,8 @@ We have many examples of things you are able to do with the Java SDK such as:
 
 [Websocket event processing](https://github.com/ilanddev/java-sdk/wiki/Websocket-Event-processing)
 
+[Getting Office 365 Audit Log](https://github.com/ilanddev/java-sdk/wiki/Get-Office-365-Audit-Log)
+
 
 # Introduction
 This is a guide to take you through building your own project from scratch and authenticating iland's API so you can start using the Java SDK.
