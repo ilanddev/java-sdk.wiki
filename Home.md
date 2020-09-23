@@ -68,7 +68,7 @@ So open up `pom.xml` file with a text editor and find the `<dependencies>` tag a
 <dependency>
       <groupId>com.iland.core</groupId>
       <artifactId>iland-sdk</artifactId>
-      <version>1.0.2</version>
+      <version>1.0.13</version>
 </dependency>
 ```
 Once you have done that we need to add the repository that the SDK is located at.
