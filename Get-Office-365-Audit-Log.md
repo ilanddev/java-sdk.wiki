@@ -73,7 +73,7 @@ for (final O365AuditLogEventResponse logEventResponse : auditLogEventResponses
 
 Lastly, as you can see we have pagination parameters that are a part of the function to get the Office 365 audit log. 
 
-In the above example, we only get the first 100 events of the Office 365 audit log. But let's say you wanted to get all the events? 
+In the above example, we only get the first 100 events of the Office 365 audit log. But let's say you wanted to get all the events.
 
 Well, you would need something like a while loop to increment the page number and check to see if the number of events returned is equal to the page size. 
 
