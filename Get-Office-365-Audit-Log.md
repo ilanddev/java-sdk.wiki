@@ -52,7 +52,8 @@ Once you have the correct company id and location id, it's very easy to get even
 ```
 int page = 0;
 int pageSize = 100;
-O365AuditLogEventSetResponse auditLogEventResponses = companyLocationResource.getO365AuditLog(companyId, locationId, page, pageSize);
+O365AuditLogEventSetResponse auditLogEventResponses = 
+      companyLocationResource.getO365AuditLog(companyId, locationId, page, pageSize);
 ```
 
 And then to print some basic information about the events you get would look like this 
