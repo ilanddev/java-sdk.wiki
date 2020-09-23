@@ -33,6 +33,13 @@ for (final UserCompanyInventoryResponse companyInventoryResponse : userInventory
         }
       }
 ```
+After getting the O365_LOCATION from the user's inventory we still need to do some work to get the company id and location id. We need to split the returned UUID and grab the relevant info we want. We do this in the following code:
+
+```
+final String[] splitO365Location = o365Location.split(":");
+      companyId = splitO365Location[3];
+      locationId = splitO365Location[5];
+```
 
 To learn more about the user's inventory you can read more about in it in the wiki [here](https://github.com/ilanddev/java-sdk/wiki/Create-Scratch-Vapp-Example#creating-vapps-and-vms).
 
